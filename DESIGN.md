@@ -219,6 +219,10 @@ Alternatives considered:
 
 Owner-based gives a real authorization decision with the smallest moving parts.
 
+**Note on "multiple concurrent clients" and identity.** The Level 4 requirement that multiple clients can stream the same job is satisfied here by allowing multiple connections *from the same identity* — e.g. one user with several open shells, or a user plus a long-lived tail process, all authenticating with the same client cert. They all pass the owner check and all get independent replay streams from the buffer (the fan-out is identity-agnostic at the buffer layer). Cross-identity streaming — Bob streaming a job Alice started — is currently blocked by the owner check and returns `NOT_FOUND`.
+
+**Open question for reviewers:** is "multiple concurrent clients" intended to mean *multiple distinct users* viewing the same job, or *multiple clients of the same user*? The current design picks the latter as the simpler reading; if cross-user read access is in scope, options include (a) dropping the owner check on `StreamOutput` only — read-only access for anyone authenticated, control still owner-only, or (b) adding a `--public` flag at `Start` time. Both expand the spec; we'd want explicit guidance before adopting either.
+
 ## 7. CLI UX
 
 Binary: `workerctl`. Connection flags are shared across subcommands and defaultable from env vars so examples stay short:
