@@ -1,0 +1,19 @@
+# Go build artifacts
+*.exe
+*.test
+*.out
+
+# Vendor
+vendor/
+
+# Local env / secrets
+.env
+.env.local
+
+# IDE / editor
+# .idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
